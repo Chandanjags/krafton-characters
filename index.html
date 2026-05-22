@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KRAFTON · Five Values, Five Characters</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+:root{
+  --gold:#e8c547;--white:#f5f0e8;--black:#08080d;
+  --c1:#3a8fe8;--c1b:#7ab8f5;
+  --c2:#7f77dd;--c2b:#cecbf6;
+  --c3:#1d9e75;--c3b:#9fe1cb;
+  --c4:#ef9f27;--c4b:#fac775;
+  --c5:#d85a30;--c5b:#f0997b;
+}
+body{background:var(--black);color:var(--white);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;cursor:none;}
+body.kr{font-family:'Noto Sans KR',sans-serif;}
+#cur{width:10px;height:10px;background:var(--gold);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .15s,width .2s,height .2s;}
+#cur-r{width:34px;height:34px;border:1.5px solid rgba(232,197,71,.45);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .3s;}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+/* ── LANG TOGGLE ── */
+.lang-toggle{
+  position:fixed;top:1.5rem;left:1.5rem;z-index:200;
+  display:flex;align-items:center;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:999px;
+  padding:4px;
+  backdrop-filter:blur(12px);
+  gap:2px;
+}
+.lang-btn{
+  font-size:12px;font-weight:600;letter-spacing:.08em;
+  padding:7px 16px;border-radius:999px;border:none;
+  cursor:none;transition:all .2s ease;
+  background:transparent;color:rgba(245,240,232,.45);
+}
+.lang-btn.active{
+  background:var(--gold);color:#08080d;
+  box-shadow:0 2px 12px rgba(232,197,71,.35);
+}
+.lang-btn:hover:not(.active){color:rgba(245,240,232,.8);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;padding:2rem;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,#12122a 0%,var(--black) 70%);}
+.particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.particle{position:absolute;width:2px;height:2px;background:var(--gold);border-radius:50%;animation:float-up linear infinite;opacity:0;}
+@keyframes float-up{0%{opacity:0;transform:translateY(0) scale(0)}10%{opacity:.6}90%{opacity:.2}100%{opacity:0;transform:translateY(-100vh) scale(1.5)}}
+.hero-tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;position:relative;z-index:1;animation:fade-down .8s ease .2s both;}
+.hero-tag::before,.hero-tag::after{content:'——';margin:0 .8rem;opacity:.4;}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,12vw,140px);line-height:.88;letter-spacing:.02em;position:relative;z-index:1;animation:fade-down .8s ease .4s both;text-transform:uppercase;}
+.hero-title span{display:block;-webkit-text-stroke:2px var(--gold);color:transparent;text-transform:uppercase;}
+.hero-title span.filled{color:var(--white);-webkit-text-stroke:0;}
+/* Korean mode — keep Bebas Neue for title, it handles caps fine */
+body.kr .hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,12vw,140px);line-height:.88;text-transform:uppercase;}
+body.kr .hero-title span{-webkit-text-stroke:2px var(--gold);text-transform:uppercase;}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(15px,2.2vw,20px);color:rgba(245,240,232,.5);max-width:500px;line-height:1.7;margin:1.5rem auto 0;animation:fade-down .8s ease .6s both;position:relative;z-index:1;}
+body.kr .hero-sub{font-family:'Noto Sans KR',sans-serif;font-style:normal;font-weight:300;font-size:clamp(14px,1.8vw,17px);}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.4;animation:pulse 2s ease infinite;font-size:11px;letter-spacing:.12em;text-transform:uppercase;}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scroll-grow 2s ease infinite;}
+@keyframes scroll-grow{0%,100%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+
+/* SECTION */
+.section-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-align:center;padding-top:4rem;padding-bottom:.75rem;}
+.chars-intro{text-align:center;padding:0 2rem 3rem;}
+.chars-intro h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,6vw,72px);letter-spacing:.05em;line-height:1;margin-bottom:1rem;}
+body.kr .chars-intro h2{font-family:'Noto Sans KR',sans-serif;font-weight:700;letter-spacing:-.02em;}
+.chars-intro p{font-size:15px;color:rgba(245,240,232,.45);max-width:500px;margin:0 auto;line-height:1.7;font-weight:300;}
+
+/* CARDS */
+.cards-grid{padding:0 2rem 2rem;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;}
+@media(max-width:1100px){.cards-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:700px){.cards-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:460px){.cards-grid{grid-template-columns:1fr;}}
+.char-card{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:9/14;cursor:none;transition:transform .35s cubic-bezier(.22,1,.36,1);border:1px solid rgba(255,255,255,.06);}
+.char-card:hover{transform:translateY(-10px) scale(1.02);}
+.card-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 8s ease;}
+.char-card:hover .card-video{transform:scale(1.08);}
+.card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,13,.96) 0%,rgba(8,8,13,.35) 55%,transparent 100%);}
+.char-card[data-char="aero"]  .card-tint{position:absolute;inset:0;opacity:0;transition:opacity .35s;background:radial-gradient(circle at 50% 20%,rgba(58,143,232,.2),transparent 65%);}
+.char-card[data-char="digby"] .card-tint{position:absolute;inset:0;opacity:0;transition:opacity .35s;background:radial-gradient(circle at 50% 20%,rgba(127,119,221,.2),transparent 65%);}
+.char-card[data-char="inky"]  .card-tint{position:absolute;inset:0;opacity:0;transition:opacity .35s;background:radial-gradient(circle at 50% 20%,rgba(29,158,117,.2),transparent 65%);}
+.char-card[data-char="hana"]  .card-tint{position:absolute;inset:0;opacity:0;transition:opacity .35s;background:radial-gradient(circle at 50% 20%,rgba(239,159,39,.2),transparent 65%);}
+.char-card[data-char="sova"]  .card-tint{position:absolute;inset:0;opacity:0;transition:opacity .35s;background:radial-gradient(circle at 50% 20%,rgba(216,90,48,.2),transparent 65%);}
+.char-card:hover .card-tint{opacity:1;}
+.char-card[data-char="aero"]:hover {border-color:rgba(58,143,232,.4);}
+.char-card[data-char="digby"]:hover{border-color:rgba(127,119,221,.4);}
+.char-card[data-char="inky"]:hover {border-color:rgba(29,158,117,.4);}
+.char-card[data-char="hana"]:hover {border-color:rgba(239,159,39,.4);}
+.char-card[data-char="sova"]:hover {border-color:rgba(216,90,48,.4);}
+.card-content{position:absolute;bottom:0;left:0;right:0;padding:1.5rem;z-index:3;}
+/* stronger bottom gradient so text always readable */
+.card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,13,1) 0%,rgba(8,8,13,.85) 35%,rgba(8,8,13,.3) 65%,transparent 100%) !important;}
+.card-value-tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:.6rem;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+body.kr .card-value-tag{letter-spacing:0;font-size:10px;}
+.tag-blue  {background:rgba(10,20,50,.75);color:#7ab8f5;border:1px solid rgba(58,143,232,.6);}
+.tag-purple{background:rgba(20,15,50,.75);color:#cecbf6;border:1px solid rgba(127,119,221,.6);}
+.tag-green {background:rgba(5,25,20,.75);color:#9fe1cb;border:1px solid rgba(29,158,117,.6);}
+.tag-amber {background:rgba(40,20,5,.75);color:#fac775;border:1px solid rgba(239,159,39,.6);}
+.tag-coral {background:rgba(40,10,5,.75);color:#f0997b;border:1px solid rgba(216,90,48,.6);}
+.card-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3vw,40px);line-height:.9;letter-spacing:.04em;margin-bottom:.2rem;text-shadow:0 2px 12px rgba(0,0,0,.8);}
+.card-species{font-size:11px;color:rgba(245,240,232,.7);margin-bottom:.8rem;letter-spacing:.05em;text-shadow:0 1px 6px rgba(0,0,0,.9);}
+.card-desc{font-size:12px;color:rgba(245,240,232,.85);line-height:1.6;font-weight:300;margin-bottom:1rem;text-shadow:0 1px 6px rgba(0,0,0,.9);}
+.card-cta{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;}
+.char-card:hover .card-cta{opacity:1;transform:translateY(0);}
+.cta-arrow{transition:transform .2s;}
+.char-card:hover .cta-arrow{transform:translateX(4px);}
+
+/* TOGETHER */
+.together{padding:4rem 2rem 3rem;max-width:900px;margin:0 auto;text-align:center;}
+.together h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,7vw,80px);letter-spacing:.05em;line-height:.9;margin-bottom:1.5rem;}
+body.kr .together h2{font-family:'Noto Sans KR',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.2;}
+.together h2 em{font-style:normal;color:var(--gold);}
+.together>p{font-size:15px;color:rgba(245,240,232,.45);line-height:1.8;font-weight:300;max-width:600px;margin:0 auto 2.5rem;}
+.together-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:3rem;text-align:left;}
+.together-item{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);border-radius:14px;padding:1.25rem;transition:background .25s,border-color .25s;}
+.together-item:hover{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);}
+.together-item-icon{font-size:26px;margin-bottom:.75rem;}
+.together-item h3{font-size:14px;font-weight:600;margin-bottom:.4rem;}
+.together-item p{font-size:12px;color:rgba(245,240,232,.45);line-height:1.6;font-weight:300;}
+.together-quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(18px,3vw,28px);color:rgba(245,240,232,.7);max-width:680px;margin:0 auto;}
+body.kr .together-quote{font-family:'Noto Sans KR',sans-serif;font-style:normal;font-weight:300;}
+.together-quote em{font-style:normal;-webkit-text-stroke:1px var(--gold);color:transparent;}
+
+/* TEAM BANNER */
+.team-banner{
+  position:relative;width:100%;
+  height:auto;
+  overflow:hidden;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:3rem;
+}
+.team-banner-img{
+  width:100%;height:auto;
+  display:block;
+  object-fit:contain;
+  object-position:center center;
+  transition:transform 12s ease;
+  position:relative;z-index:0;
+}
+.team-banner:hover .team-banner-img{transform:scale(1.02);}
+.team-banner::before{content:'';position:absolute;top:0;left:0;right:0;height:25%;background:linear-gradient(to bottom,var(--black),transparent);z-index:1;pointer-events:none;}
+.team-banner::after{content:'';position:absolute;bottom:0;left:0;right:0;height:35%;background:linear-gradient(to top,var(--black),transparent);z-index:1;pointer-events:none;}
+.team-banner-text{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  z-index:2;text-align:center;width:100%;padding:0 2rem;
+}
+.team-banner-text h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(28px,4vw,52px);
+  letter-spacing:.12em;line-height:1;
+  color:var(--white);
+  text-shadow:0 2px 20px rgba(0,0,0,.9),0 0 40px rgba(0,0,0,.7);
+  margin-bottom:.4rem;
+}
+body.kr .team-banner-text h2{font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:clamp(22px,3.5vw,42px);}
+.team-banner-text p{
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(245,240,232,.6);
+  text-shadow:0 1px 8px rgba(0,0,0,.9);
+}
+
+/* SQUAD SVG HOTSPOTS */
+.squad-svg{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  z-index:2;
+  pointer-events:all;
+  overflow:visible;
+}
+.hotspot{cursor:none;}
+.hotspot-shape{
+  fill:none !important;
+  opacity:0 !important;
+  pointer-events:all;
+}
+.hotspot-label{opacity:0 !important;}
+.squad-svg.has-hover .hotspot:not(.hovered) .hotspot-shape{opacity:0 !important;}
+.squad-svg.has-hover .hotspot:not(.hovered) .hotspot-label{opacity:0 !important;}
+
+/* TOOLTIP */
+.squad-tooltip{
+  position:absolute;
+  z-index:10;
+  background:rgba(8,8,13,.85);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:10px;
+  padding:10px 18px;
+  pointer-events:none;
+  display:flex;flex-direction:column;gap:3px;
+  opacity:0;transition:opacity .2s ease;
+  backdrop-filter:blur(12px);
+  transform:translate(-50%, -110%);
+  white-space:nowrap;
+}
+.squad-tooltip.visible{opacity:1;}
+.squad-tooltip-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:22px;letter-spacing:.08em;
+  color:var(--white);
+}
+.squad-tooltip-cta{
+  font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(245,240,232,.45);
+}
+
+
+.card-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transition:opacity .5s ease;}
+.card-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease,transform 8s ease;}
+.char-card:hover .card-art{opacity:0;}
+.char-card:hover .card-video{opacity:1;transform:scale(1.05);}
+
+/* FOOTER */
+.footer{border-top:1px solid rgba(255,255,255,.05);padding:2rem 5vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.12em;color:rgba(245,240,232,.25);}
+.footer-logo span{color:var(--gold);}
+.footer-nav{display:flex;gap:2rem;}
+.footer-nav a{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:rgba(245,240,232,.28);text-decoration:none;transition:color .2s;cursor:none;}
+.footer-nav a:hover{color:var(--gold);}
+.footer-copy{font-size:11px;color:rgba(245,240,232,.2);letter-spacing:.05em;}
+
+@keyframes fade-down{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:.8}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.rd1{transition-delay:.08s;}.rd2{transition-delay:.16s;}.rd3{transition-delay:.24s;}.rd4{transition-delay:.32s;}.rd5{transition-delay:.4s;}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<!-- LANGUAGE TOGGLE -->
+<div class="lang-toggle">
+  <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+  <button class="lang-btn" id="btn-kr" onclick="setLang('kr')">한국어</button>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="particles" id="particles"></div>
+  <p class="hero-tag" data-en="KRAFTON · Core Values · Character Building Competition" data-kr="KRAFTON · 핵심 가치 · 캐릭터 빌딩 대회">KRAFTON · Core Values · Character Building Competition</p>
+  <h1 class="hero-title">
+    <span data-en="Five" data-kr="Five">Five</span>
+    <span class="filled" data-en="Values" data-kr="Values">Values</span>
+    <span data-en="Five" data-kr="Five">Five</span>
+    <span class="filled" data-en="Characters" data-kr="Characters">Characters</span>
+  </h1>
+  <p class="hero-sub" data-en="Meet the five who carry KRAFTON's soul — each one born from a value, each one essential to the whole." data-kr="KRAFTON의 영혼을 담은 다섯 캐릭터를 만나보세요 — 각자는 하나의 가치에서 태어났으며, 모두가 전체에 꼭 필요한 존재입니다.">Meet the five who carry KRAFTON's soul — each one born from a value, each one essential to the whole.</p>
+  <div class="scroll-hint"><div class="scroll-line"></div><span data-en="Meet them" data-kr="만나보기">Meet them</span></div>
+</section>
+
+<!-- TEAM BANNER — interactive character hotspots -->
+<div class="team-banner" id="team-banner">
+  <img class="team-banner-img" id="squad-img" src="squad_team.png" alt="The Squad">
+
+  <!-- SVG hotspot overlay — coordinates are % based so they scale with the image -->
+  <svg class="squad-svg" id="squad-svg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- glow filters per character -->
+      <filter id="glow-aero"  x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="glow-digby" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="glow-inky"  x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="glow-hana"  x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="glow-sova"  x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+
+    <!-- HANA — golden retriever, exact traced outline -->
+    <g class="hotspot" data-char="hana" data-page="hana_page.html" data-name="HANA" data-color="#ef9f27">
+      <polygon points="310,499 310,490 310,481 302,478 293,476 285,475 277,474 269,473 261,472 252,472 242,470 234,469 225,468 216,467 207,466 199,464 192,460 185,456 179,450 175,443 170,436 167,428 166,418 164,410 163,402 160,393 158,384 156,376 154,367 150,360 146,351 142,343 140,335 141,325 142,316 142,307 142,298 146,288 150,280 156,272 161,264 167,257 173,251 180,246 187,242 196,238 206,234 217,230 227,228 235,226 243,224 251,223 261,221 270,220 279,219 287,218 297,217 305,216 318,216 327,216 336,216 344,218 353,221 361,225 369,228 377,231 384,236 391,243 396,251 398,259 400,269 401,278 401,289 401,300 401,310 401,321 403,329 404,338 404,347 404,357 404,366 404,376 403,386 402,395 400,405 398,414 395,422 391,430 387,437 381,445 375,451 368,457 361,462 354,468 346,472 336,475 327,475 319,477"
+        fill="none" stroke="#ef9f27" stroke-width="2.5" stroke-linejoin="round"
+        class="hotspot-shape" opacity="0"/>
+      <text class="hotspot-label" x="272" y="207" text-anchor="middle" fill="#ef9f27"
+        font-family="'Bebas Neue',sans-serif" font-size="16" letter-spacing="3" opacity="0">HANA</text>
+    </g>
+
+    <!-- INKY — octopus floating upper-left, exact traced outline -->
+    <g class="hotspot" data-char="inky" data-page="inky_page.html" data-name="INKY" data-color="#1d9e75">
+      <polygon points="249,6 256,12 263,16 270,21 277,26 269,27 260,28 251,28 242,28 234,30 225,30 217,33 210,37 202,42 194,46 187,51 180,57 174,63 167,69 163,76 161,84 159,92 157,102 154,111 152,119 151,127 152,135 155,143 158,151 159,159 162,167 168,174 176,180 184,184 192,187 200,190 208,192 217,194 226,197 234,199 242,201 251,202 259,203 268,205 277,206 286,207 294,208 302,209 312,210 321,210 329,211 338,211 348,211 359,211 371,211 380,210 389,209 397,208 404,204 412,203 420,199 427,195 431,188 435,181 437,173 437,164 438,156 440,148 442,140 443,131 441,123 439,115 436,107 432,100 428,92 425,84 422,75 419,67 416,58 411,50 407,42 401,36 394,31 385,28 377,26 369,25 359,23 350,23 342,22 334,21 325,21 317,20 309,19 301,18 294,14 291,6"
+        fill="none" stroke="#1d9e75" stroke-width="2.5" stroke-linejoin="round"
+        class="hotspot-shape" opacity="0"/>
+      <text class="hotspot-label" x="300" y="0" text-anchor="middle" fill="#1d9e75"
+        font-family="'Bebas Neue',sans-serif" font-size="16" letter-spacing="3" opacity="0">INKY</text>
+    </g>
+
+    <!-- SOVA — snow leopard centre, exact traced outline -->
+    <g class="hotspot" data-char="sova" data-page="sova_page.html" data-name="SOVA" data-color="#d85a30">
+      <polygon points="736,363 417,457 436,452 461,429 459,393 460,348 443,364 422,334 433,299 414,272 426,235 441,199 452,162 466,128 477,102 471,67 495,58 536,55 536,93 544,124 567,150 577,188 589,223 588,268 589,303 599,337 574,364 584,405 589,448 579,479 563,453 555,414 537,383 514,357 496,378 489,416 487,456 449,464 443,448 463,422 457,384"
+        fill="none" stroke="#d85a30" stroke-width="2.5" stroke-linejoin="round"
+        class="hotspot-shape" opacity="0"/>
+      <text class="hotspot-label" x="510" y="48" text-anchor="middle" fill="#d85a30"
+        font-family="'Bebas Neue',sans-serif" font-size="16" letter-spacing="3" opacity="0">SOVA</text>
+    </g>
+
+    <!-- AERO — eagle on cliff, exact traced outline -->
+    <g class="hotspot" data-char="aero" data-page="aero_page.html" data-name="AERO" data-color="#3a8fe8">
+      <polygon points="782,225 782,234 781,242 773,243 765,244 756,244 747,244 738,244 730,243 722,239 715,235 708,230 701,225 692,225 684,226 676,229 668,230 659,230 651,231 643,230 641,222 641,213 640,205 641,197 643,189 645,181 647,173 650,165 654,158 657,150 661,143 664,135 669,128 675,121 680,114 684,107 688,100 692,93 696,86 700,78 705,71 712,67 720,65 729,63 737,61 746,59 755,57 763,55 772,54 780,53 788,52 797,51 806,51 815,51 825,51 835,51 844,51 852,52 860,54 868,56 876,59 884,62 892,66 900,69 907,74 914,79 921,85 929,91 935,98 939,105 943,113 946,121 948,131 949,139 951,148 953,156 955,164 957,173 958,181 959,189 961,197 962,205 962,214 961,222 960,230 958,238 955,246 949,252 941,255 931,257 922,257 914,258 906,259 897,260 887,260 878,260 870,259 862,257 852,257 844,256 836,255 828,254 820,253 812,251 804,248 796,246 787,246 778,246"
+        fill="none" stroke="#3a8fe8" stroke-width="2.5" stroke-linejoin="round"
+        class="hotspot-shape" opacity="0"/>
+      <text class="hotspot-label" x="800" y="40" text-anchor="middle" fill="#3a8fe8"
+        font-family="'Bebas Neue',sans-serif" font-size="16" letter-spacing="3" opacity="0">AERO</text>
+    </g>
+
+    <!-- DIGBY — badger lower right, exact traced outline -->
+    <g class="hotspot" data-char="digby" data-page="digby_page.html" data-name="DIGBY" data-color="#7f77dd">
+      <polygon points="995,448 984,449 973,451 962,451 953,453 944,455 935,456 927,457 918,459 908,460 900,461 890,462 881,462 873,463 864,463 855,464 846,465 836,465 826,465 817,465 807,465 798,465 789,465 780,465 772,466 764,468 754,470 744,470 736,471 727,471 716,471 707,471 698,471 690,469 682,467 673,465 666,461 659,457 651,454 643,451 636,447 631,440 629,432 629,423 629,414 630,406 633,398 635,390 636,382 630,376 622,374 614,371 613,363 614,355 614,345 616,337 618,328 619,320 623,312 629,306 637,303 646,300 654,298 662,297 671,295 679,294 688,292 696,290 704,288 712,287 721,285 729,284 738,282 749,280 760,279 770,277 778,276 788,275 798,273 808,273 817,273 827,273 841,273 852,274 860,275 869,279 878,283 886,286 893,290 900,295 908,301 915,308 922,314 929,321 934,328 940,335 946,343 950,351 954,358 958,367 962,376 965,384 968,392 969,400 971,408 972,416 970,424 965,432 958,438 950,444 942,448 929,454 919,456 911,458 903,460 893,461 884,461 876,462 867,462 859,463 850,463 840,463 830,462 822,461 813,461 805,459"
+        fill="none" stroke="#7f77dd" stroke-width="2.5" stroke-linejoin="round"
+        class="hotspot-shape" opacity="0"/>
+      <text class="hotspot-label" x="800" y="263" text-anchor="middle" fill="#7f77dd"
+        font-family="'Bebas Neue',sans-serif" font-size="16" letter-spacing="3" opacity="0">DIGBY</text>
+    </g>
+  </svg>
+
+  <!-- Tooltip -->
+  <div class="squad-tooltip" id="squad-tooltip">
+    <span class="squad-tooltip-name" id="tooltip-name"></span>
+    <span class="squad-tooltip-cta" data-en="Click to explore →" data-kr="클릭하여 탐색 →">Click to explore →</span>
+  </div>
+
+  <div class="team-banner-text">
+    <h2 data-en="Meet The Squad" data-kr="팀을 만나보세요">Meet The Squad</h2>
+    <p data-en="Five values · Five characters · One KRAFTON · Hover to explore" data-kr="다섯 가치 · 다섯 캐릭터 · 하나의 KRAFTON · 호버하여 탐색">Five values · Five characters · One KRAFTON · Hover to explore</p>
+  </div>
+</div>
+
+<!-- CHARACTERS -->
+<p class="section-label reveal" data-en="The Squad" data-kr="우리 팀">The Squad</p>
+<div class="chars-intro reveal">
+  <h2 data-en="The Characters" data-kr="캐릭터 소개">The Characters</h2>
+  <p data-en="Each one is an animal whose natural instincts mirror a value. Click any character to dive into their world." data-kr="각 캐릭터는 하나의 핵심 가치를 반영하는 동물입니다. 캐릭터를 클릭하여 그들의 세계로 들어가 보세요.">Each one is an animal whose natural instincts mirror a value. Click any character to dive into their world.</p>
+</div>
+
+<div class="cards-grid">
+  <!-- AERO -->
+  <div class="char-card reveal rd1" data-char="aero" onclick="window.location.href='aero_page.html'">
+    <img class="card-art" src="aero_art.png" alt="Aero">
+    <video class="card-video" autoplay muted loop playsinline><source src="aero_anime.mp4" type="video/mp4"></video>
+    <div class="card-overlay"></div><div class="card-tint"></div>
+    <div class="card-content">
+      <span class="card-value-tag tag-blue" data-en="Aim for bold objectives" data-kr="대담한 목표를 향해">Aim for bold objectives</span>
+      <h2 class="card-name">AERO</h2>
+      <p class="card-species" data-en="The Eagle · 01" data-kr="독수리 · 01">The Eagle · 01</p>
+      <p class="card-desc" data-en="Vision from altitude. Sets horizons nobody else dares look at." data-kr="높은 곳에서의 시야. 아무도 감히 바라보지 못하는 지평선을 설정합니다.">Vision from altitude. Sets horizons nobody else dares look at.</p>
+      <span class="card-cta" data-en="Enter his world →" data-kr="그의 세계로 →">Enter his world <span class="cta-arrow">→</span></span>
+    </div>
+  </div>
+  <!-- DIGBY -->
+  <div class="char-card reveal rd2" data-char="digby" onclick="window.location.href='digby_page.html'">
+    <img class="card-art" src="digby_art.png" alt="Digby">
+    <video class="card-video" autoplay muted loop playsinline><source src="digby_anime.mp4" type="video/mp4"></video>
+    <div class="card-overlay"></div><div class="card-tint"></div>
+    <div class="card-content">
+      <span class="card-value-tag tag-purple" data-en="Depth builds the edge" data-kr="깊이가 경쟁력을 만든다">Depth builds the edge</span>
+      <h2 class="card-name">DIGBY</h2>
+      <p class="card-species" data-en="The Badger · 02" data-kr="오소리 · 02">The Badger · 02</p>
+      <p class="card-desc" data-en="Two layers deeper than where most people stop." data-kr="대부분이 멈추는 곳보다 두 단계 더 깊이 들어갑니다.">Two layers deeper than where most people stop.</p>
+      <span class="card-cta" data-en="Enter his world →" data-kr="그의 세계로 →">Enter his world <span class="cta-arrow">→</span></span>
+    </div>
+  </div>
+  <!-- INKY -->
+  <div class="char-card reveal rd3" data-char="inky" onclick="window.location.href='inky_page.html'">
+    <img class="card-art" src="inky_art.png" alt="Inky">
+    <video class="card-video" autoplay muted loop playsinline><source src="inky_anime.mp4" type="video/mp4"></video>
+    <div class="card-overlay"></div><div class="card-tint"></div>
+    <div class="card-content">
+      <span class="card-value-tag tag-green" data-en="Imagination + technology" data-kr="상상력 + 기술">Imagination + technology</span>
+      <h2 class="card-name">INKY</h2>
+      <p class="card-species" data-en="The Octopus · 03" data-kr="문어 · 03">The Octopus · 03</p>
+      <p class="card-desc" data-en="Eight arms, a thousand ideas, zero limits." data-kr="여덟 개의 팔, 천 가지 아이디어, 한계 없음.">Eight arms, a thousand ideas, zero limits.</p>
+      <span class="card-cta" data-en="Enter their world →" data-kr="그들의 세계로 →">Enter their world <span class="cta-arrow">→</span></span>
+    </div>
+  </div>
+  <!-- HANA -->
+  <div class="char-card reveal rd4" data-char="hana" onclick="window.location.href='hana_page.html'">
+    <img class="card-art" src="hana_art.png" alt="Hana">
+    <video class="card-video" autoplay muted loop playsinline><source src="hana_anime.mp4" type="video/mp4"></video>
+    <div class="card-overlay"></div><div class="card-tint"></div>
+    <div class="card-content">
+      <span class="card-value-tag tag-amber" data-en="Fan-first thinking" data-kr="팬 우선 사고">Fan-first thinking</span>
+      <h2 class="card-name">HANA</h2>
+      <p class="card-species" data-en="The Dog · 04" data-kr="강아지 · 04">The Dog · 04</p>
+      <p class="card-desc" data-en="Unconditional loyalty. Always shows up for the fans." data-kr="무조건적인 충성. 언제나 팬들 곁에 있습니다.">Unconditional loyalty. Always shows up for the fans.</p>
+      <span class="card-cta" data-en="Enter her world →" data-kr="그녀의 세계로 →">Enter her world <span class="cta-arrow">→</span></span>
+    </div>
+  </div>
+  <!-- SOVA -->
+  <div class="char-card reveal rd5" data-char="sova" onclick="window.location.href='sova_page.html'">
+    <img class="card-art" src="sova_art.png" alt="Sova">
+    <video class="card-video" autoplay muted loop playsinline><source src="sova_anime.mp4" type="video/mp4"></video>
+    <div class="card-overlay"></div><div class="card-tint"></div>
+    <div class="card-content">
+      <span class="card-value-tag tag-coral" data-en="Embrace global perspectives" data-kr="글로벌 시각 수용">Embrace global perspectives</span>
+      <h2 class="card-name">SOVA</h2>
+      <p class="card-species" data-en="The Snow Leopard · 05" data-kr="눈표범 · 05">The Snow Leopard · 05</p>
+      <p class="card-desc" data-en="Every terrain crossed. No land is foreign." data-kr="모든 지형을 넘어. 낯선 땅은 없습니다.">Every terrain crossed. No land is foreign.</p>
+      <span class="card-cta" data-en="Enter her world →" data-kr="그녀의 세계로 →">Enter her world <span class="cta-arrow">→</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- TOGETHER -->
+<section class="together">
+  <p class="section-label" style="padding-top:0;margin-bottom:1rem;" data-en="Why together?" data-kr="왜 함께인가?">Why together?</p>
+  <h2 class="reveal" data-en="Better together. <em>Unstoppable</em> as one." data-kr="함께하면 더 강하다. 하나가 되면 <em>무적</em>이다.">Better together. <em>Unstoppable</em> as one.</h2>
+  <p class="reveal" data-en="No single value wins games. It's what happens when all five are present in the same room — daring goals, meticulous execution, creative breakthroughs, fan obsession, and global wisdom — that KRAFTON makes something the world hasn't seen before." data-kr="단 하나의 가치만으로는 게임에서 이길 수 없습니다. 다섯 가지가 한 공간에 모일 때 — 대담한 목표, 철저한 실행, 창의적 돌파구, 팬에 대한 집착, 그리고 글로벌 지혜 — 비로소 KRAFTON은 세상이 본 적 없는 것을 만들어냅니다.">No single value wins games. It's what happens when all five are present in the same room — daring goals, meticulous execution, creative breakthroughs, fan obsession, and global wisdom — that KRAFTON makes something the world hasn't seen before.</p>
+  <div class="together-grid">
+    <div class="together-item reveal rd1">
+      <div class="together-item-icon">🦅</div>
+      <h3 data-en="Aero sets the ceiling" data-kr="에어로가 천장을 높인다">Aero sets the ceiling</h3>
+      <p data-en="Without bold ambition, the team optimises for average. Aero drags the finish line somewhere impossible." data-kr="대담한 야망 없이는 팀이 평범함을 목표로 삼게 됩니다. 에어로는 결승선을 불가능한 곳으로 끌어올립니다.">Without bold ambition, the team optimises for average. Aero drags the finish line somewhere impossible.</p>
+    </div>
+    <div class="together-item reveal rd2">
+      <div class="together-item-icon">🦡</div>
+      <h3 data-en="Digby builds the floor" data-kr="딥비가 기반을 다진다">Digby builds the floor</h3>
+      <p data-en="Without depth, bold goals crumble. Digby makes sure every foundation can carry the weight of what Aero imagines." data-kr="깊이 없이는 대담한 목표가 무너집니다. 딥비는 에어로가 꿈꾸는 것을 감당할 수 있는 기반을 만들어냅니다.">Without depth, bold goals crumble. Digby makes sure every foundation can carry the weight of what Aero imagines.</p>
+    </div>
+    <div class="together-item reveal rd3">
+      <div class="together-item-icon">🐙</div>
+      <h3 data-en="Inky opens new doors" data-kr="잉키가 새로운 문을 연다">Inky opens new doors</h3>
+      <p data-en="Without creative-tech fusion, KRAFTON ships polished versions of the past. Inky finds the door nobody knew existed." data-kr="창의와 기술의 융합 없이는 과거의 세련된 버전만 출시됩니다. 잉키는 아무도 몰랐던 문을 찾아냅니다.">Without creative-tech fusion, KRAFTON ships polished versions of the past. Inky finds the door nobody knew existed.</p>
+    </div>
+    <div class="together-item reveal rd4">
+      <div class="together-item-icon">🐕</div>
+      <h3 data-en="Hana keeps it human" data-kr="하나가 인간미를 지킨다">Hana keeps it human</h3>
+      <p data-en="Without fan obsession, even the best product misses the point. Hana ensures everything is built for someone real." data-kr="팬에 대한 집착 없이는 최고의 제품도 본질을 놓칩니다. 하나는 모든 것이 실제 사람을 위해 만들어지도록 합니다.">Without fan obsession, even the best product misses the point. Hana ensures everything is built for someone real.</p>
+    </div>
+    <div class="together-item reveal rd5">
+      <div class="together-item-icon">🐆</div>
+      <h3 data-en="Sova makes it global" data-kr="소바가 글로벌하게 만든다">Sova makes it global</h3>
+      <p data-en="Without diverse perspective, KRAFTON speaks one language. Sova ensures the work resonates everywhere." data-kr="다양한 시각 없이는 KRAFTON은 하나의 언어만 사용합니다. 소바는 작업이 어디서나 울림을 갖도록 합니다.">Without diverse perspective, KRAFTON speaks one language. Sova ensures the work resonates everywhere.</p>
+    </div>
+  </div>
+  <p class="together-quote reveal" data-en='One value without the others is a <em>fragment</em>.<br>All five together is a <em>force</em>.' data-kr='하나의 가치만으로는 <em>조각</em>에 불과합니다.<br>다섯이 함께할 때 비로소 <em>힘</em>이 됩니다.'>One value without the others is a <em>fragment</em>.<br>All five together is a <em>force</em>.</p>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">KRAFT<span>ON</span></div>
+  <nav class="footer-nav">
+    <a href="#" data-en="Core Values" data-kr="핵심 가치">Core Values</a>
+    <a href="#" data-en="About KRAFTON" data-kr="KRAFTON 소개">About KRAFTON</a>
+  </nav>
+  <p class="footer-copy" data-en="© KRAFTON · Character Building Competition" data-kr="© KRAFTON · 캐릭터 빌딩 대회">© KRAFTON · Character Building Competition</p>
+</footer>
+
+<script>
+// ── CURSOR
+const cur=document.getElementById('cur'),curR=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function loop(){cur.style.left=mx+'px';cur.style.top=my+'px';rx+=(mx-rx)*.1;ry+=(my-ry)*.1;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(loop);})();
+
+// ── PARTICLES
+const pc=document.getElementById('particles');
+for(let i=0;i<35;i++){const p=document.createElement('div');p.className='particle';p.style.cssText=`left:${Math.random()*100}%;bottom:-10px;animation-duration:${7+Math.random()*14}s;animation-delay:${Math.random()*10}s;width:${1+Math.random()*2.5}px;height:${1+Math.random()*2.5}px;`;pc.appendChild(p);}
+
+// ── SCROLL REVEAL
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// ── CURSOR ENLARGE ON CARDS
+document.querySelectorAll('.char-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(2.5)';});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';});
+});
+
+// ── SQUAD HOTSPOTS
+(function(){
+  const svg    = document.getElementById('squad-svg');
+  const tooltip = document.getElementById('squad-tooltip');
+  const tName  = document.getElementById('tooltip-name');
+  const banner = document.getElementById('team-banner');
+  if(!svg || !tooltip) return;
+
+  const hotspots = svg.querySelectorAll('.hotspot');
+
+  hotspots.forEach(g => {
+    const color = g.dataset.color;
+    const page  = g.dataset.page;
+    const name  = g.dataset.name;
+    const shape = g.querySelector('.hotspot-shape');
+    const label = g.querySelector('.hotspot-label');
+
+    // set fill colour on hover via JS so we can use dataset colour
+    g.addEventListener('mouseenter', () => {
+      svg.classList.add('has-hover');
+      g.classList.add('hovered');
+      tName.textContent = name;
+      tName.style.color = color;
+      tooltip.style.borderColor = color + '55';
+      tooltip.classList.add('visible');
+      cur.style.background = color;
+    });
+
+    g.addEventListener('mousemove', e => {
+      const rect = banner.getBoundingClientRect();
+      tooltip.style.left = (e.clientX - rect.left) + 'px';
+      tooltip.style.top  = (e.clientY - rect.top)  + 'px';
+    });
+
+    g.addEventListener('mouseleave', () => {
+      svg.classList.remove('has-hover');
+      g.classList.remove('hovered');
+      tooltip.classList.remove('visible');
+      cur.style.background = 'var(--gold)';
+    });
+
+    g.addEventListener('click', () => {
+      window.location.href = page;
+    });
+  });
+})();
+let currentLang = localStorage.getItem('krafton-lang') || 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('krafton-lang', lang);
+
+  // Toggle body class for font switching
+  document.body.classList.toggle('kr', lang === 'kr');
+  document.documentElement.lang = lang === 'kr' ? 'ko' : 'en';
+
+  // Update all translatable elements
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const text = el.getAttribute('data-' + lang);
+    if (!text) return;
+    // Use innerHTML to support <em> tags inside translations
+    if (text.includes('<')) {
+      el.innerHTML = text;
+    } else {
+      // For .card-cta keep the arrow span
+      if (el.classList.contains('card-cta')) {
+        el.innerHTML = text.replace('→', '<span class="cta-arrow">→</span>');
+      } else {
+        el.textContent = text;
+      }
+    }
+  });
+
+  // Update toggle button states
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-kr').classList.toggle('active', lang === 'kr');
+
+  // Update page title
+  document.title = lang === 'kr'
+    ? 'KRAFTON · 다섯 가치, 다섯 캐릭터'
+    : 'KRAFTON · Five Values, Five Characters';
+}
+
+// Apply saved language on load
+setLang(currentLang);
+</script>
+</body>
+</html>
